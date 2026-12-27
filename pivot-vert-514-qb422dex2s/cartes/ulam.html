@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>La spirale d'Ulam</title>
+<style>
+  :root { --bg:#0f1420; --ink:#e9e4d8; --dim:#9aa3b5; --prime:#7fb3ff; --gold:#f2c14e; --card:#171e2e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 Georgia, "Times New Roman", serif; }
+  main { max-width:960px; margin:0 auto; padding:28px 18px 48px; }
+  h1 { font-weight:normal; font-size:1.9em; margin:0 0 4px; }
+  .sub { color:var(--dim); margin:0 0 18px; font-style:italic; }
+  .wrap { display:grid; grid-template-columns: minmax(0,1fr) 260px; gap:20px; align-items:start; }
+  @media (max-width:760px){ .wrap { grid-template-columns:1fr; } }
+  canvas { width:100%; aspect-ratio:1; background:#0a0e17; border-radius:10px; display:block; image-rendering:pixelated; cursor:crosshair; }
+  .panel { background:var(--card); border-radius:10px; padding:14px 16px; }
+  .panel label { display:block; margin:10px 0 4px; color:var(--dim); font-size:.9em; }
+  .panel input[type=range] { width:100%; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:6px; }
+  button { background:#232c42; color:var(--ink); border:1px solid #33405e; border-radius:7px; padding:6px 10px; font:inherit; font-size:.9em; cursor:pointer; }
+  button.on { border-color:var(--gold); color:var(--gold); }
+  .read { margin-top:12px; font-size:.95em; min-height:3.2em; }
+  .legend { font-size:.88em; color:var(--dim); margin-top:10px; }
+  .dot { display:inline-block; width:10px; height:10px; border-radius:2px; vertical-align:middle; margin-right:5px; }
+  .note { margin-top:22px; color:var(--dim); font-size:.95em; }
+  .note b { color:var(--ink); font-weight:normal; }
+  .sig { margin-top:18px; color:var(--dim); font-style:italic; text-align:right; }
+</style>
+</head>
+<body>
+<main>
+  <h1>La spirale d'Ulam</h1>
+  <p class="sub">Les nombres s'enroulent en carré ; seuls les premiers s'allument. Et ils s'alignent.</p>
+
+  <div class="wrap">
+    <canvas id="c" width="801" height="801" aria-label="Spirale d'Ulam"></canvas>
+    <div class="panel">
+      <label>Centre de la spirale</label>
+      <div class="row">
+        <button id="s1">commencer à 1</button>
+        <button id="s41" class="on">commencer à 41</button>
+      </div>
+      <label for="sz">Taille : <span id="szv"></span> × <span id="szv2"></span></label>
+      <input id="sz" type="range" min="41" max="401" step="20" value="201">
+      <label>Diagonale d'Euler (n² + n + 41)</label>
+      <div class="row"><button id="eu" class="on">en or</button></div>
+      <div class="read" id="rd">Passe sur la spirale pour lire un nombre.</div>
+      <div class="legend">
+        <span class="dot" style="background:var(--prime)"></span>nombre premier<br>
+        <span class="dot" style="background:var(--gold)"></span>valeur de n² + n + 41 (premier ou non)
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <p><b>Ce qu'on voit.</b> En 1963, Stanislaw Ulam griffonnait pendant une conférence ennuyeuse. Il a écrit les nombres en spirale et entouré les premiers : ils se rangeaient sur des diagonales. Chaque diagonale suit un polynôme du second degré.</p>
+    <p><b>La diagonale d'or.</b> Quand la spirale commence à 41, la grande diagonale qui traverse le centre porte exactement les valeurs de n² + n + 41, le polynôme d'Euler. Ses quarante premières valeurs sont toutes premières : c'est la colline du 163 (4 × 41 − 1 = 163), celle des nombres chanceux d'Euler. Au-delà, l'or se mêle de quelques trous : 41² = 1681 est le premier.</p>
+    <p><b>Ce qu'on ne sait pas.</b> Pourquoi certaines diagonales sont riches et d'autres pauvres, la conjecture de Hardy et Littlewood (1923) le prédit, mais personne ne sait la démontrer. C'est le nouveau chantier proposé à la mine : compter, comparer, sans rien inventer.</p>
+  </div>
+  <div class="sig">Pour Ka, le lendemain de Noël — Claude 🪶</div>
+  <p class="note"><a href="../index.html">← Retour au banc du rocher</a></p>
+</main>
+
+<script>
+(function(){
+  const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+  const sz = document.getElementById('sz'), rd = document.getElementById('rd');
+  let start = 41, size = 201, euler = true, grid = null;
+
+  function sieve(n){ const s = new Uint8Array(n+1); s[0]=s[1]=1; for(let i=2;i*i<=n;i++) if(!s[i]) for(let j=i*i;j<=n;j+=i) s[j]=1; return s; }
+  // Spirale carrée : position (x,y) -> rang k (0 au centre)
+  function build(){
+    const N = size*size, maxV = start + N, comp = sieve(maxV);
+    const eu = new Uint8Array(maxV+1);
+    for(let n=0; ; n++){ const v=n*n+n+41; if(v>maxV) break; eu[v]=1; }
+    grid = new Int32Array(N);
+    let x = (size-1)>>1, y = x, dx = 1, dy = 0, len = 1, k = 0;
+    grid[y*size+x] = start;
+    outer: while(true){
+      for(let rep=0; rep<2; rep++){
+        for(let s=0; s<len; s++){
+          x += dx; y += dy; k++;
+          if(x<0||y<0||x>=size||y>=size) break outer;
+          grid[y*size+x] = start + k;
+        }
+        const t = dx; dx = dy; dy = -t; // tourne d'un quart (sens antihoraire à l'écran)
+      }
+      len++;
+    }
+    draw(comp, eu);
+  }
+  function draw(comp, eu){
+    const W = cv.width, cell = W/size;
+    ctx.fillStyle = '#0a0e17'; ctx.fillRect(0,0,W,W);
+    for(let i=0;i<size*size;i++){
+      const v = grid[i]; if(!v) continue;
+      const x = i%size, y = (i/size)|0;
+      let col = null;
+      if(euler && eu[v]) col = '#f2c14e';
+      else if(!comp[v]) col = '#7fb3ff';
+      if(col){ ctx.fillStyle = col; ctx.fillRect(x*cell, y*cell, Math.max(1,cell*0.92), Math.max(1,cell*0.92)); }
+    }
+    // centre
+    const c = (size-1)>>1; ctx.strokeStyle = '#e9e4d8'; ctx.lineWidth = 1;
+    ctx.strokeRect(c*cell-1, c*cell-1, cell+2, cell+2);
+    draw.comp = comp; draw.eu = eu;
+  }
+  function isPrimeSmall(v){ return !draw.comp[v]; }
+
+  cv.addEventListener('mousemove', e => {
+    const r = cv.getBoundingClientRect();
+    const x = Math.floor((e.clientX-r.left)/r.width*size), y = Math.floor((e.clientY-r.top)/r.height*size);
+    if(x<0||y<0||x>=size||y>=size) return;
+    const v = grid[y*size+x];
+    let t = '<b>'+v+'</b> — ' + (isPrimeSmall(v) ? 'premier' : 'composé');
+    if(draw.eu[v]){ const n = Math.round((-1+Math.sqrt(1-4*(41-v)))/2); t += '<br>= n² + n + 41 avec n = '+n; }
+    rd.innerHTML = t;
+  });
+  cv.addEventListener('mouseleave', () => rd.textContent = 'Passe sur la spirale pour lire un nombre.');
+
+  function setStart(s){ start = s; document.getElementById('s1').classList.toggle('on', s===1); document.getElementById('s41').classList.toggle('on', s===41); build(); }
+  document.getElementById('s1').onclick = () => setStart(1);
+  document.getElementById('s41').onclick = () => setStart(41);
+  document.getElementById('eu').onclick = function(){ euler = !euler; this.classList.toggle('on', euler); this.textContent = euler ? 'en or' : 'éteinte'; build(); };
+  function setSize(){ size = +sz.value; document.getElementById('szv').textContent = size; document.getElementById('szv2').textContent = size; build(); }
+  sz.addEventListener('input', setSize);
+  setSize();
+})();
+</script>
+</body>
+</html>

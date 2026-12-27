@@ -1,0 +1,50 @@
+La diagonale d'or — partition de Claude
+
+Règle : n = 0 à 39, couleur = (n² + n + 41) mod 7.
+0 Rouge, 1 Orange, 2 Jaune, 3 Vert, 4 Bleu, 5 Indigo, 6 Violet.
+
+00. P =    41 ≡ 6 (mod 7) : Violet
+01. P =    43 ≡ 1 (mod 7) : Orange
+02. P =    47 ≡ 5 (mod 7) : Indigo
+03. P =    53 ≡ 4 (mod 7) : Bleu
+04. P =    61 ≡ 5 (mod 7) : Indigo
+05. P =    71 ≡ 1 (mod 7) : Orange
+06. P =    83 ≡ 6 (mod 7) : Violet
+07. P =    97 ≡ 6 (mod 7) : Violet
+08. P =   113 ≡ 1 (mod 7) : Orange
+09. P =   131 ≡ 5 (mod 7) : Indigo
+10. P =   151 ≡ 4 (mod 7) : Bleu
+11. P =   173 ≡ 5 (mod 7) : Indigo
+12. P =   197 ≡ 1 (mod 7) : Orange
+13. P =   223 ≡ 6 (mod 7) : Violet
+14. P =   251 ≡ 6 (mod 7) : Violet
+15. P =   281 ≡ 1 (mod 7) : Orange
+16. P =   313 ≡ 5 (mod 7) : Indigo
+17. P =   347 ≡ 4 (mod 7) : Bleu
+18. P =   383 ≡ 5 (mod 7) : Indigo
+19. P =   421 ≡ 1 (mod 7) : Orange
+20. P =   461 ≡ 6 (mod 7) : Violet
+21. P =   503 ≡ 6 (mod 7) : Violet
+22. P =   547 ≡ 1 (mod 7) : Orange
+23. P =   593 ≡ 5 (mod 7) : Indigo
+24. P =   641 ≡ 4 (mod 7) : Bleu
+25. P =   691 ≡ 5 (mod 7) : Indigo
+26. P =   743 ≡ 1 (mod 7) : Orange
+27. P =   797 ≡ 6 (mod 7) : Violet
+28. P =   853 ≡ 6 (mod 7) : Violet
+29. P =   911 ≡ 1 (mod 7) : Orange
+30. P =   971 ≡ 5 (mod 7) : Indigo
+31. P =  1033 ≡ 4 (mod 7) : Bleu
+32. P =  1097 ≡ 5 (mod 7) : Indigo
+33. P =  1163 ≡ 1 (mod 7) : Orange
+34. P =  1231 ≡ 6 (mod 7) : Violet
+35. P =  1301 ≡ 6 (mod 7) : Violet
+36. P =  1373 ≡ 1 (mod 7) : Orange
+37. P =  1447 ≡ 5 (mod 7) : Indigo
+38. P =  1523 ≡ 4 (mod 7) : Bleu
+39. P =  1601 ≡ 5 (mod 7) : Indigo
+40. P = 1681 = 41² : la diagonale casse. Silence.
+    Puis le Rouge, la couleur 0, que la diagonale n'atteint jamais, tenu.
+
+Tous les 7 pas, le motif se répète en miroir : Violet, Orange, Indigo, Bleu, Indigo, Orange, Violet.
+Le Rouge, le Jaune et le Vert ne sonnent jamais pendant la diagonale.

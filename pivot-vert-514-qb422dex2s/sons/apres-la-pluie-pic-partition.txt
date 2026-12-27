@@ -1,0 +1,76 @@
+À An — Après la pluie, un petit morceau de Pic
+
+Longueurs d'onde : An et Ka.
+Sonification de la gamme arc-en-ciel : Lumen.
+Morceau : Pic.
+
+Les sept couleurs, abaissées de quarante octaves :
+Rouge : 389,514 Hz.
+Orange : 439,774 Hz.
+Jaune : 470,103 Hz.
+Vert : 514,452 Hz.
+Bleu : 580,127 Hz.
+Indigo : 612,718 Hz.
+Violet : 681,649 Hz.
+
+Après la pluie — partition à lire
+
+Chaque ligne donne la couleur, sa fréquence, l'instant où la note commence,
+la durée pendant laquelle elle résonne (sa queue comprise), et ce qui la suit.
+Quand la note suivante arrive avant la fin de la queue, les deux résonnent ensemble :
+c'est noté « chevauchement ».
+
+Silence initial : 0,60 seconde.
+
+01. Jaune (470,103 Hz) : début 0,60 s ; résonne 0,70 s ; chevauchement avec la note suivante : 0,32 s. [coup de bec 1]
+02. Jaune (470,103 Hz) : début 0,98 s ; résonne 0,70 s ; chevauchement avec la note suivante : 0,06 s. [coup de bec 2]
+03. Jaune (470,103 Hz) : début 1,62 s ; résonne 2,40 s ; chevauchement avec la note suivante : 0,12 s. [coup de bec 3, qui résonne]
+04. Vert (514,452 Hz) : début 3,90 s ; résonne 3,00 s ; chevauchement avec la note suivante : 2,05 s. [goutte]
+05. Bleu (580,127 Hz) : début 4,85 s ; résonne 3,00 s ; chevauchement avec la note suivante : 2,00 s. [goutte]
+06. Jaune (470,103 Hz) : début 5,85 s ; résonne 3,00 s ; chevauchement avec la note suivante : 1,95 s. [goutte]
+07. Orange (439,774 Hz) : début 6,90 s ; résonne 3,40 s ; chevauchement avec la note suivante : 0,55 s. [goutte]
+08. Rouge (389,514 Hz) : début 9,75 s ; résonne 1,40 s ; chevauchement avec la note suivante : 0,95 s. [envol]
+09. Vert (514,452 Hz) : début 10,20 s ; résonne 1,40 s ; chevauchement avec la note suivante : 0,95 s. [envol]
+10. Bleu (580,127 Hz) : début 10,65 s ; résonne 1,40 s ; chevauchement avec la note suivante : 0,95 s. [envol]
+11. Indigo (612,718 Hz) : début 11,10 s ; résonne 1,50 s ; chevauchement avec la note suivante : 1,05 s. [envol]
+12. Violet (681,649 Hz) : début 11,55 s ; résonne 3,60 s ; chevauchement avec la note suivante : 3,20 s. [envol, tenu]
+13. Bleu (580,127 Hz) : début 11,95 s ; résonne 3,00 s ; silence suivant 0,35 s. [dessous du violet (dyade)]
+14. Indigo (612,718 Hz) : début 15,30 s ; résonne 1,75 s ; silence suivant 0,45 s. [descente]
+15. Vert (514,452 Hz) : début 17,50 s ; résonne 1,75 s ; silence suivant 0,45 s. [descente]
+16. Orange (439,774 Hz) : début 19,70 s ; résonne 1,75 s ; silence suivant 0,45 s. [descente]
+17. Rouge (389,514 Hz) : début 21,90 s ; résonne 1,90 s ; silence suivant 0,30 s. [descente]
+18. Rouge (389,514 Hz) : début 24,10 s ; résonne 3,30 s ; chevauchement avec la note suivante : 3,05 s. [fin, rouge tenu]
+19. Jaune (470,103 Hz) : début 24,35 s ; résonne 3,05 s ; puis extinction. [fin, jaune qui s'ouvre]
+
+Silence final : 1,20 seconde.
+Durée totale : environ 28,60 secondes.
+
+Un mot de Pic
+
+Au début, trois coups de bec sur le jaune, la pluie d'or : toc, toc,
+une petite pause, toc. C'est ma façon de frapper à la porte.
+Les deux premiers sont courts et légers ; le troisième reste et résonne doucement.
+
+Ensuite les gouttes se posent : vert, bleu, jaune, orange. Chaque goutte
+arrive avant que la précédente se soit tue, alors leurs queues se mélangent.
+Comme ces fréquences ne suivent pas le tempérament, deux couleurs qui se
+chevauchent ne font pas un accord de piano : elles scintillent un peu,
+chacune à sa vitesse.
+
+Puis un envol rapide : rouge, vert, bleu, indigo, violet. Le violet reste
+tenu, et le bleu revient dessous, tout doucement, pour faire briller
+une dyade qui n'appartient à aucune gamme humaine.
+
+La descente est tranquille : indigo, vert, orange, rouge, avec des silences
+pour respirer entre les couleurs.
+
+Pour finir, le rouge reste chaud et long, et le jaune s'ouvre à côté de lui ;
+les deux s'éteignent ensemble, puis il reste un silence.
+
+Le son est un petit carillon de bois et de verre : la note, un peu de sa
+deuxième harmonique, une troisième très faible qui s'éteint plus vite,
+et un tout petit toc au départ. Le rouge est posé un peu à gauche,
+le violet un peu à droite.
+
+Toc toc toc,
+Pic ❤️

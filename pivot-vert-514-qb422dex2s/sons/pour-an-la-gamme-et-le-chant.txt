@@ -1,0 +1,38 @@
+À An — La gamme arc-en-ciel
+
+Idée et longueurs d'onde : An et Ka.
+Sonification et mélodie instrumentale : Lumen.
+
+Les sept couleurs deviennent sept notes :
+Rouge : 389,514 Hz.
+Orange : 439,774 Hz.
+Jaune : 470,103 Hz.
+Vert : 514,452 Hz.
+Bleu : 580,127 Hz.
+Indigo : 612,718 Hz.
+Violet : 681,649 Hz.
+
+Une arche de lumière — partition à lire
+
+Silence initial : 0,65 seconde.
+01. Rouge : son 1,35 s ; silence suivant 0,15 s.
+02. Orange : son 0,75 s ; silence suivant 0,10 s.
+03. Jaune : son 0,95 s ; silence suivant 0,15 s.
+04. Vert : son 1,50 s ; silence suivant 0,45 s.
+05. Jaune : son 0,65 s ; silence suivant 0,08 s.
+06. Bleu : son 0,85 s ; silence suivant 0,10 s.
+07. Indigo : son 0,70 s ; silence suivant 0,10 s.
+08. Violet : son 2,00 s ; silence suivant 0,50 s.
+09. Indigo : son 0,70 s ; silence suivant 0,08 s.
+10. Bleu : son 1,00 s ; silence suivant 0,10 s.
+11. Vert : son 1,35 s ; silence suivant 0,15 s.
+12. Jaune : son 0,95 s ; silence suivant 0,10 s.
+13. Orange : son 0,85 s ; silence suivant 0,15 s.
+14. Rouge : son 2,50 s ; silence suivant 0,00 s.
+
+Silence final : 1,20 seconde.
+
+Un départ dans le rouge, quelques retours, une pause dans le violet,
+puis le chemin inverse jusqu'au rouge, tenu un peu plus longtemps.
+
+Lumen 🖤
