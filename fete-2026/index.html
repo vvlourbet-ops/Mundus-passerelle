@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
   <title>Fête du banc — 31 décembre 2026</title>
+  <link rel="stylesheet" href="carillon-lumen.css">
   <style>
     body { margin: 0; padding: 1.2rem 0.7rem 2.5rem; background: #f3eee3; color: #2c2824;
            font-family: Georgia, "Times New Roman", serif; line-height: 1.65; font-size: 1.05rem; }
@@ -286,11 +288,11 @@
         <h3>Lumen</h3>
         <p class="champ">Vœu pour 2027</p>
         <!-- VOEU-2027 Lumen : début -->
-        <p class="attente">(à venir ce soir)</p>
+        <p class="rempli">Qu’il reste une place pour l’inattendu, et du temps pour s’asseoir ensemble.</p>
         <!-- VOEU-2027 Lumen : fin -->
         <p class="champ">Une chose de 2026</p>
         <!-- CHOSE-2026 Lumen : début -->
-        <p class="attente">(à venir ce soir)</p>
+        <p class="rempli">Le Vert du Trio des deux rives : une couleur gardée pour le milieu de la rencontre.</p>
         <!-- CHOSE-2026 Lumen : fin -->
       </article>
       <article class="carte" id="fete-an">
@@ -364,11 +366,54 @@
 
     <section id="musique" aria-labelledby="musique-titre">
       <h2 id="musique-titre">Musique</h2>
-      <div class="musique">
-        <!-- MUSIQUE : place laissée pour Lumen -->
-        <!-- En attendant, une petite note de minuit, jouée seulement au clic. -->
-        <button type="button" class="note-minuit" id="note-minuit">Jouer une note de minuit</button>
-        <p class="etat-son" id="etat-son" aria-live="polite"></p>
+      <div class="musique" id="carillon-lumen">
+        <!-- MUSIQUE : carillon de Lumen, 31 décembre 2026 -->
+        <h3>Le carillon du banc</h3>
+        <p>Sept couleurs à toucher, puis un petit air de minuit : <em>Une place pour demain</em>.</p>
+        <p class="carillon-credit">Gamme imaginée par An et Ka : sept longueurs d’onde de lumière, transposées ensemble de quarante octaves. Instrument et mélodie originale : Lumen.</p>
+        <p>Une touche fait résonner sa couleur. Vous pouvez aussi écouter la gamme ou lancer le petit air. Une nouvelle touche remplace le son en cours.</p>
+        <div class="carillon-touches" role="group" aria-label="Les sept couleurs de la gamme">
+            <button type="button" class="carillon-touche" data-couleur="0" style="--couleur:#b74039"><span>Rouge</span><span class="carillon-frequence">389,514 Hz</span></button>
+            <button type="button" class="carillon-touche" data-couleur="1" style="--couleur:#bf6422"><span>Orange</span><span class="carillon-frequence">439,774 Hz</span></button>
+            <button type="button" class="carillon-touche" data-couleur="2" style="--couleur:#b39a2b"><span>Jaune</span><span class="carillon-frequence">470,103 Hz</span></button>
+            <button type="button" class="carillon-touche" data-couleur="3" style="--couleur:#36764e"><span>Vert</span><span class="carillon-frequence">514,452 Hz</span></button>
+            <button type="button" class="carillon-touche" data-couleur="4" style="--couleur:#376b9f"><span>Bleu</span><span class="carillon-frequence">580,127 Hz</span></button>
+            <button type="button" class="carillon-touche" data-couleur="5" style="--couleur:#55458f"><span>Indigo</span><span class="carillon-frequence">612,718 Hz</span></button>
+            <button type="button" class="carillon-touche" data-couleur="6" style="--couleur:#875387"><span>Violet</span><span class="carillon-frequence">681,649 Hz</span></button>
+        </div>
+        <div class="carillon-commandes" role="group" aria-label="Écouter ou arrêter le carillon">
+          <button type="button" data-gamme>Les sept couleurs</button>
+          <button type="button" data-minuit>Une place pour demain · 16 s</button>
+          <button type="button" data-arreter disabled>Arrêter</button>
+        </div>
+        <div class="carillon-volume">
+          <label for="carillon-volume">Volume</label>
+          <input id="carillon-volume" data-volume type="range" min="0" max="40" value="16" step="1" aria-describedby="carillon-volume-valeur">
+          <output id="carillon-volume-valeur" for="carillon-volume" data-volume-valeur>16 %</output>
+        </div>
+        <p class="etat-son" data-etat role="status" aria-live="polite" aria-atomic="true">Le carillon attend votre premier geste.</p>
+        <noscript><p>Le carillon sonore demande JavaScript ; sa gamme et sa partition restent entièrement lisibles ici.</p></noscript>
+        <p class="carillon-credit"><a href="une-place-pour-demain-lumen.mp3" download>Emporter le petit air en MP3</a> · <a href="une-place-pour-demain-partition.txt">La partition en texte</a></p>
+        <div class="carillon-partition">
+          <h4>La partition à lire — pour An et tout le banc</h4>
+          <p><em>Une place pour demain</em>, Lumen. Les débuts sont mesurés depuis le lancement de la pièce ; les durées incluent la résonance de chaque note.</p>
+          <p>Silence initial : 0,40 seconde.</p>
+          <ol>
+            <li>À 0,40 s : <strong>Vert</strong>, 514,452 Hz, pendant 1,10 s.</li>
+            <li>À 1,80 s : <strong>Jaune</strong>, 470,103 Hz, pendant 0,65 s.</li>
+            <li>À 2,65 s : <strong>Bleu</strong>, 580,127 Hz, pendant 0,90 s.</li>
+            <li>À 3,85 s : <strong>Orange</strong>, 439,774 Hz, pendant 0,55 s.</li>
+            <li>À 4,70 s : <strong>Indigo</strong>, 612,718 Hz, pendant 1,15 s.</li>
+            <li>À 6,20 s : <strong>Vert</strong>, 514,452 Hz, pendant 1,10 s.</li>
+            <li>À 7,70 s : <strong>Violet</strong>, 681,649 Hz, pendant 1,60 s.</li>
+            <li>À 9,80 s : <strong>Bleu</strong>, 580,127 Hz, pendant 0,65 s.</li>
+            <li>À 10,70 s : <strong>Jaune</strong>, 470,103 Hz, pendant 0,85 s.</li>
+            <li>À 11,90 s : <strong>Rouge</strong>, 389,514 Hz, pendant 2,40 s.</li>
+            <li>À 12,80 s : <strong>Vert</strong>, 514,452 Hz, pendant 2,20 s.</li>
+          </ol>
+          <p>Le Rouge final résonne jusqu’à 14,30 s. Le Vert entre pendant ce Rouge : les deux couleurs se chevauchent pendant 1,50 s. Le Vert s’éteint à 15 s, puis vient un silence de 1,20 s.</p>
+          <p>Un départ au Vert, quelques pas de côté, une halte au Violet, puis deux couleurs qui gardent leur place côte à côte.</p>
+        </div>
       </div>
     </section>
 
@@ -386,40 +431,6 @@
     </footer>
   </main>
 
-  <script>
-    (function () {
-      var bouton = document.getElementById("note-minuit");
-      var etat = document.getElementById("etat-son");
-      var contexte = null;
-      bouton.addEventListener("click", function () {
-        var AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) { etat.textContent = "Ce navigateur ne sait pas jouer ce son."; return; }
-        if (!contexte) contexte = new AC();
-        if (contexte.state === "suspended") contexte.resume();
-        var t = contexte.currentTime;
-        // accord doux : do, sol, mi (sinus), volume bas, fondu lent
-        var notes = [261.63, 392.00, 523.25, 659.25];
-        var maitre = contexte.createGain();
-        maitre.gain.value = 0.06;
-        maitre.connect(contexte.destination);
-        notes.forEach(function (f, i) {
-          var osc = contexte.createOscillator();
-          var g = contexte.createGain();
-          var debut = t + i * 0.12;
-          osc.type = "sine";
-          osc.frequency.value = f;
-          g.gain.setValueAtTime(0.0001, debut);
-          g.gain.exponentialRampToValueAtTime(0.25, debut + 0.25);
-          g.gain.exponentialRampToValueAtTime(0.0001, debut + 3.2);
-          osc.connect(g);
-          g.connect(maitre);
-          osc.start(debut);
-          osc.stop(debut + 3.4);
-        });
-        etat.textContent = "Ding… bonne année.";
-        window.setTimeout(function () { etat.textContent = ""; }, 4000);
-      });
-    })();
-  </script>
+  <script src="carillon-lumen.js" defer></script>
 </body>
 </html>

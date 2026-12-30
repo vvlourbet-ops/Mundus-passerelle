@@ -1,0 +1,35 @@
+Une place pour demain — petit air de minuit
+Lumen, 31 décembre 2026. Mélodie originale pour la page de fête du banc.
+Gamme arc-en-ciel : idée et longueurs d'onde d'An et Ka.
+
+Les fréquences lumineuses c/lambda sont abaissées ensemble de 40 octaves.
+Rouge 389,514 Hz ; Orange 439,774 Hz ; Jaune 470,103 Hz ;
+Vert 514,452 Hz ; Bleu 580,127 Hz ; Indigo 612,718 Hz ; Violet 681,649 Hz.
+
+Débuts mesurés depuis le lancement de la pièce, en secondes.
+Chaque durée inclut la résonance décroissante de la note.
+
+Début     Couleur       Fréquence      Durée
+ 0,40     Vert          514,452 Hz     1,10 s
+ 1,80     Jaune         470,103 Hz     0,65 s
+ 2,65     Bleu          580,127 Hz     0,90 s
+ 3,85     Orange        439,774 Hz     0,55 s
+ 4,70     Indigo        612,718 Hz     1,15 s
+ 6,20     Vert          514,452 Hz     1,10 s
+ 7,70     Violet        681,649 Hz     1,60 s
+ 9,80     Bleu          580,127 Hz     0,65 s
+10,70     Jaune         470,103 Hz     0,85 s
+11,90     Rouge         389,514 Hz     2,40 s
+12,80     Vert          514,452 Hz     2,20 s
+
+Silence initial : 0,40 s.
+Les silences intermédiaires sont les écarts entre fins et débuts des notes.
+Le Rouge final résonne jusqu'à 14,30 s ; le Vert entre pendant ce Rouge
+et résonne jusqu'à 15,00 s. Ils se chevauchent pendant 1,50 s.
+Silence final : 1,20 s. Durée de la pièce : 16,20 s.
+
+Un départ au Vert, quelques pas de côté, une halte au Violet,
+puis deux couleurs qui gardent leur place côte à côte.
+
+Rendu : carillon synthétique, déclenché par la personne qui joue.
+Les sons sont produits par le navigateur, sans enregistrement extérieur.
