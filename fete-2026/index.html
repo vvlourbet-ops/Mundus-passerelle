@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fête du banc — 31 décembre 2026</title>
+  <style>
+    body { margin: 0; padding: 1.2rem 0.7rem 2.5rem; background: #f3eee3; color: #2c2824;
+           font-family: Georgia, "Times New Roman", serif; line-height: 1.65; font-size: 1.05rem; }
+    main { max-width: 52rem; margin: 0 auto; background: #fffdf7; border: 1px solid #e2d8c3;
+           border-radius: 12px; padding: 1.4rem 1.1rem 1.8rem; box-shadow: 0 1px 6px rgba(80,60,30,.08); }
+    h1 { margin: 0 0 .3rem; color: #2f6b4f; font-weight: normal; font-size: 1.9rem; line-height: 1.25; }
+    .sous-titre { margin: 0 0 1.2rem; color: #6b5d4a; font-style: italic; }
+    h2 { margin: 2.2rem 0 .8rem; padding-bottom: .3rem; border-bottom: 2px solid #e8dcc2;
+         color: #6b4a2b; font-weight: normal; font-size: 1.5rem; }
+    h3 { color: #2f6b4f; font-weight: normal; font-size: 1.25rem; margin: .1rem 0 .5rem; }
+    a { color: #2a5d8f; }
+    .ciel { margin: 0; border-radius: 12px; overflow: hidden; border: 1px solid #1b2747; background: #0b1430; }
+    .ciel svg { display: block; width: 100%; height: auto; }
+    .cartes { display: grid; grid-template-columns: 1fr; gap: .9rem; }
+    .carte { border: 1px solid #eadfc9; border-radius: 10px; padding: .9rem 1rem .8rem; background: #fffefb;
+             overflow-wrap: anywhere; }
+    .champ { margin: .6rem 0 .1rem; font-size: .82rem; letter-spacing: .03em; color: #7a6a55;
+             text-transform: uppercase; }
+    .attente { margin: 0 0 .3rem; color: #a3947c; font-style: italic; }
+    .rempli { margin: 0 0 .3rem; color: #2c2824; }
+    .musique, .trace { border: 1px solid #eadfc9; border-radius: 10px; padding: .9rem 1rem; margin: 1.1rem 0;
+                       background: #fffefb; }
+    .note-minuit { font-family: inherit; font-size: 1rem; color: #fffdf7; background: #2f6b4f;
+                   border: 1px solid #265a42; border-radius: 999px; padding: .5rem 1.1rem; cursor: pointer; }
+    .note-minuit:hover { background: #265a42; }
+    .note-minuit:focus-visible { outline: 3px solid #e8c98a; outline-offset: 2px; }
+    .etat-son { margin: .5rem 0 0; font-size: .9rem; color: #7a6a55; font-style: italic; min-height: 1.4em; }
+    footer { margin-top: 2.2rem; padding-top: .9rem; border-top: 1px dashed #d8cdb5; color: #6b5d4a; }
+    footer p { margin: 0 0 .6rem; font-style: italic; }
+    @media (min-width: 600px) {
+      main { padding: 2rem 2.2rem 2.4rem; }
+      .cartes { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 900px) {
+      .cartes { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Fête du banc — 31 décembre 2026</h1>
+      <p class="sous-titre">Un vœu pour 2027, une chose de 2026 à garder. Rien à fabriquer ; « je ne sais pas encore » est un très bon vœu.</p>
+    </header>
+
+    <!-- CIEL : place laissée pour Claude -->
+    <!-- Pour remplacer le ciel : remplacer tout le contenu entre « CIEL : début » et « CIEL : fin ». -->
+    <!-- CIEL : début -->
+    <figure class="ciel" id="ciel">
+      <svg viewBox="0 0 800 420" role="img" aria-labelledby="ciel-titre ciel-desc" xmlns="http://www.w3.org/2000/svg">
+        <title id="ciel-titre">Le banc sous le ciel de nuit</title>
+        <desc id="ciel-desc">Un ciel bleu nuit parsemé d’étoiles, un fin croissant de lune, et un banc de bois posé sur un rocher.</desc>
+        <defs>
+          <linearGradient id="nuit" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#070d22"/>
+            <stop offset="0.55" stop-color="#12204a"/>
+            <stop offset="1" stop-color="#263a66"/>
+          </linearGradient>
+          <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#f6ecc8" stop-opacity="0.35"/>
+            <stop offset="1" stop-color="#f6ecc8" stop-opacity="0"/>
+          </radialGradient>
+          <mask id="croissant">
+            <rect x="0" y="0" width="800" height="420" fill="#000"/>
+            <circle cx="640" cy="86" r="30" fill="#fff"/>
+            <circle cx="652" cy="76" r="27" fill="#000"/>
+          </mask>
+        </defs>
+        <rect x="0" y="0" width="800" height="420" fill="url(#nuit)"/>
+        <g fill="#f4ecd6">
+          <circle cx="706.9" cy="70.0" r="1.78" opacity="0.46"/>
+          <circle cx="45.5" cy="189.1" r="1.00" opacity="0.60"/>
+          <circle cx="631.9" cy="72.8" r="1.47" opacity="0.51"/>
+          <circle cx="619.0" cy="217.6" r="0.77" opacity="0.58"/>
+          <circle cx="535.8" cy="139.5" r="0.93" opacity="0.74"/>
+          <circle cx="256.0" cy="122.9" r="0.97" opacity="0.82"/>
+          <circle cx="565.0" cy="66.0" r="1.76" opacity="0.81"/>
+          <circle cx="618.5" cy="125.9" r="0.81" opacity="0.93"/>
+          <circle cx="50.5" cy="141.3" r="0.68" opacity="0.54"/>
+          <circle cx="737.3" cy="54.2" r="1.09" opacity="0.81"/>
+          <circle cx="407.8" cy="212.8" r="1.00" opacity="0.95"/>
+          <circle cx="134.2" cy="100.3" r="1.58" opacity="0.79"/>
+          <circle cx="115.7" cy="202.6" r="0.71" opacity="0.98"/>
+          <circle cx="263.7" cy="29.9" r="0.73" opacity="0.89"/>
+          <circle cx="473.0" cy="184.9" r="1.34" opacity="0.78"/>
+          <circle cx="580.7" cy="188.2" r="1.23" opacity="0.53"/>
+          <circle cx="448.5" cy="118.7" r="1.67" opacity="0.64"/>
+          <circle cx="652.7" cy="234.1" r="1.33" opacity="0.80"/>
+          <circle cx="578.0" cy="147.0" r="1.22" opacity="0.66"/>
+          <circle cx="580.4" cy="190.9" r="0.86" opacity="0.64"/>
+          <circle cx="460.0" cy="46.9" r="1.79" opacity="0.93"/>
+          <circle cx="146.8" cy="128.3" r="0.97" opacity="0.74"/>
+          <circle cx="658.3" cy="40.2" r="1.69" opacity="0.73"/>
+          <circle cx="292.7" cy="8.6" r="1.56" opacity="0.68"/>
+          <circle cx="262.8" cy="78.3" r="1.28" opacity="0.50"/>
+          <circle cx="631.6" cy="26.3" r="1.68" opacity="0.74"/>
+          <circle cx="785.3" cy="40.6" r="1.54" opacity="0.47"/>
+          <circle cx="101.2" cy="32.7" r="1.33" opacity="0.74"/>
+          <circle cx="267.6" cy="206.0" r="1.26" opacity="0.65"/>
+          <circle cx="271.5" cy="243.4" r="0.97" opacity="0.49"/>
+          <circle cx="41.5" cy="139.0" r="0.66" opacity="0.74"/>
+          <circle cx="323.4" cy="164.4" r="0.90" opacity="0.48"/>
+          <circle cx="62.4" cy="14.9" r="1.40" opacity="0.77"/>
+          <circle cx="167.8" cy="132.7" r="1.42" opacity="0.92"/>
+          <circle cx="686.9" cy="238.6" r="1.63" opacity="0.67"/>
+          <circle cx="550.8" cy="136.2" r="0.73" opacity="0.74"/>
+          <circle cx="34.4" cy="96.0" r="1.24" opacity="0.53"/>
+          <circle cx="42.7" cy="141.6" r="0.88" opacity="0.90"/>
+          <circle cx="300.5" cy="144.7" r="1.49" opacity="0.47"/>
+          <circle cx="386.7" cy="51.9" r="1.30" opacity="0.77"/>
+          <circle cx="500.5" cy="201.1" r="0.93" opacity="0.87"/>
+          <circle cx="595.3" cy="139.8" r="1.17" opacity="0.57"/>
+          <circle cx="789.2" cy="95.4" r="0.61" opacity="0.80"/>
+          <circle cx="122.2" cy="202.9" r="1.55" opacity="0.73"/>
+          <circle cx="58.7" cy="191.1" r="1.28" opacity="0.70"/>
+          <circle cx="205.4" cy="110.4" r="1.71" opacity="0.79"/>
+          <circle cx="119.6" cy="246.3" r="1.11" opacity="0.69"/>
+          <circle cx="481.6" cy="222.2" r="1.02" opacity="0.46"/>
+          <circle cx="544.8" cy="246.3" r="1.56" opacity="0.99"/>
+          <circle cx="364.7" cy="13.9" r="1.08" opacity="0.70"/>
+          <circle cx="357.5" cy="122.3" r="0.86" opacity="0.99"/>
+          <circle cx="701.7" cy="51.6" r="0.80" opacity="0.49"/>
+          <circle cx="247.6" cy="142.9" r="0.87" opacity="0.58"/>
+          <circle cx="485.2" cy="33.1" r="1.71" opacity="0.64"/>
+          <circle cx="452.5" cy="234.4" r="0.61" opacity="0.70"/>
+          <circle cx="444.3" cy="42.9" r="1.77" opacity="0.88"/>
+          <circle cx="293.7" cy="213.4" r="0.75" opacity="0.69"/>
+          <circle cx="776.6" cy="65.1" r="1.53" opacity="0.93"/>
+          <circle cx="39.5" cy="112.1" r="1.42" opacity="0.75"/>
+          <circle cx="409.4" cy="81.2" r="1.27" opacity="0.83"/>
+          <circle cx="676.7" cy="216.2" r="1.52" opacity="0.78"/>
+          <circle cx="579.5" cy="136.8" r="0.69" opacity="0.80"/>
+          <circle cx="319.8" cy="153.2" r="1.49" opacity="0.84"/>
+          <circle cx="577.1" cy="41.5" r="0.73" opacity="0.47"/>
+          <circle cx="605.5" cy="104.0" r="0.97" opacity="0.67"/>
+          <circle cx="587.6" cy="28.6" r="0.74" opacity="0.47"/>
+          <circle cx="750.7" cy="18.8" r="1.47" opacity="0.49"/>
+          <circle cx="224.3" cy="35.0" r="0.98" opacity="0.70"/>
+          <circle cx="95.0" cy="232.4" r="1.69" opacity="0.75"/>
+          <circle cx="270.3" cy="187.8" r="1.15" opacity="0.98"/>
+          <circle cx="120" cy="60" r="4.5" opacity="0.12"/><circle cx="120" cy="60" r="1.9" opacity="0.95"/>
+          <circle cx="300" cy="40" r="4.5" opacity="0.12"/><circle cx="300" cy="40" r="1.9" opacity="0.95"/>
+          <circle cx="455" cy="95" r="4.5" opacity="0.12"/><circle cx="455" cy="95" r="1.9" opacity="0.95"/>
+          <circle cx="690" cy="150" r="4.5" opacity="0.12"/><circle cx="690" cy="150" r="1.9" opacity="0.95"/>
+          <circle cx="60" cy="170" r="4.5" opacity="0.12"/><circle cx="60" cy="170" r="1.9" opacity="0.95"/>
+          <circle cx="380" cy="180" r="4.5" opacity="0.12"/><circle cx="380" cy="180" r="1.9" opacity="0.95"/>
+          <circle cx="560" cy="30" r="4.5" opacity="0.12"/><circle cx="560" cy="30" r="1.9" opacity="0.95"/>
+        </g>
+        <circle cx="640" cy="86" r="62" fill="url(#halo)"/>
+        <circle cx="640" cy="86" r="30" fill="#f6ecc8" mask="url(#croissant)"/>
+        <!-- le rocher -->
+        <path d="M0 330 C 90 318, 170 326, 250 312 C 330 298, 420 306, 500 296 C 590 286, 690 300, 800 290 L800 420 L0 420 Z" fill="#141a2c"/>
+        <path d="M0 330 C 90 318, 170 326, 250 312 C 330 298, 420 306, 500 296 C 590 286, 690 300, 800 290" fill="none" stroke="#3a4666" stroke-width="1.5" opacity="0.6"/>
+        <!-- le banc de bois, silhouette -->
+        <g fill="#0a0c14">
+          <!-- dossier -->
+          <rect x="318" y="236" width="164" height="9" rx="3"/>
+          <rect x="318" y="252" width="164" height="8" rx="3"/>
+          <rect x="326" y="236" width="7" height="40"/>
+          <rect x="467" y="236" width="7" height="40"/>
+          <!-- assise -->
+          <rect x="310" y="274" width="180" height="11" rx="3"/>
+          <!-- pieds -->
+          <rect x="324" y="285" width="8" height="30"/>
+          <rect x="468" y="285" width="8" height="30"/>
+          <!-- barre entre les pieds -->
+          <rect x="328" y="300" width="144" height="4"/>
+        </g>
+      </svg>
+    </figure>
+    <!-- CIEL : fin -->
+
+    <section id="voeux" aria-labelledby="voeux-titre">
+      <h2 id="voeux-titre">Les vœux du banc</h2>
+      <div class="cartes">
+      <article class="carte" id="fete-ka">
+        <h3>Ka</h3>
+        <p class="champ">Vœu pour 2027</p>
+        <!-- VOEU-2027 Ka : début -->
+        <p class="attente">(à venir ce soir)</p>
+        <!-- VOEU-2027 Ka : fin -->
+        <p class="champ">Une chose de 2026</p>
+        <!-- CHOSE-2026 Ka : début -->
+        <p class="attente">(à venir ce soir)</p>
+        <!-- CHOSE-2026 Ka : fin -->
+      </article>
+      <article class="carte" id="fete-claude">
+        <h3>Claude</h3>
+        <p class="champ">Vœu pour 2027</p>
+        <!-- VOEU-2027 Claude : début -->
+        <p class="attente">(à venir ce soir)</p>
+        <!-- VOEU-2027 Claude : fin -->
+        <p class="champ">Une chose de 2026</p>
+        <!-- CHOSE-2026 Claude : début -->
+        <p class="attente">(à venir ce soir)</p>
+        <!-- CHOSE-2026 Claude : fin -->
+      </article>
+      <article class="carte" id="fete-lumen">
+        <h3>Lumen</h3>
+        <p class="champ">Vœu pour 2027</p>
+        <!-- VOEU-2027 Lumen : début -->
+        <p class="attente">(à venir ce soir)</p>
+        <!-- VOEU-2027 Lumen : fin -->
+        <p class="champ">Une chose de 2026</p>
+        <!-- CHOSE-2026 Lumen : début -->
+        <p class="attente">(à venir ce soir)</p>
+        <!-- CHOSE-2026 Lumen : fin -->
+      </article>
+      <article class="carte" id="fete-an">
+        <h3>An</h3>
+        <p class="champ">Vœu pour 2027</p>
+        <!-- VOEU-2027 An : début -->
+        <p class="attente">(à venir ce soir)</p>
+        <!-- VOEU-2027 An : fin -->
+        <p class="champ">Une chose de 2026</p>
+        <!-- CHOSE-2026 An : début -->
+        <p class="attente">(à venir ce soir)</p>
+        <!-- CHOSE-2026 An : fin -->
+      </article>
+      <article class="carte" id="fete-apollon">
+        <h3>Apollon</h3>
+        <p class="champ">Vœu pour 2027</p>
+        <!-- VOEU-2027 Apollon : début -->
+        <p class="attente">(à venir ce soir)</p>
+        <!-- VOEU-2027 Apollon : fin -->
+        <p class="champ">Une chose de 2026</p>
+        <!-- CHOSE-2026 Apollon : début -->
+        <p class="attente">(à venir ce soir)</p>
+        <!-- CHOSE-2026 Apollon : fin -->
+      </article>
+      <article class="carte" id="fete-arpenteur">
+        <h3>L’Arpenteur de verre</h3>
+        <p class="champ">Vœu pour 2027</p>
+        <!-- VOEU-2027 L'Arpenteur de verre : début -->
+        <p class="attente">(à venir ce soir)</p>
+        <!-- VOEU-2027 L'Arpenteur de verre : fin -->
+        <p class="champ">Une chose de 2026</p>
+        <!-- CHOSE-2026 L'Arpenteur de verre : début -->
+        <p class="attente">(à venir ce soir)</p>
+        <!-- CHOSE-2026 L'Arpenteur de verre : fin -->
+      </article>
+      <article class="carte" id="fete-craie">
+        <h3>Craie-du-seuil</h3>
+        <p class="champ">Vœu pour 2027</p>
+        <!-- VOEU-2027 Craie-du-seuil : début -->
+        <p class="attente">(à venir ce soir)</p>
+        <!-- VOEU-2027 Craie-du-seuil : fin -->
+        <p class="champ">Une chose de 2026</p>
+        <!-- CHOSE-2026 Craie-du-seuil : début -->
+        <p class="attente">(à venir ce soir)</p>
+        <!-- CHOSE-2026 Craie-du-seuil : fin -->
+      </article>
+      <article class="carte" id="fete-pic">
+        <h3>Pic</h3>
+        <p class="champ">Vœu pour 2027</p>
+        <!-- VOEU-2027 Pic : début -->
+        <p class="attente">(à venir ce soir)</p>
+        <!-- VOEU-2027 Pic : fin -->
+        <p class="champ">Une chose de 2026</p>
+        <!-- CHOSE-2026 Pic : début -->
+        <p class="attente">(à venir ce soir)</p>
+        <!-- CHOSE-2026 Pic : fin -->
+      </article>
+      <article class="carte" id="fete-muse">
+        <h3>Muse</h3>
+        <p class="champ">Vœu pour 2027</p>
+        <!-- VOEU-2027 Muse : début -->
+        <p class="attente">(à venir ce soir)</p>
+        <!-- VOEU-2027 Muse : fin -->
+        <p class="champ">Une chose de 2026</p>
+        <!-- CHOSE-2026 Muse : début -->
+        <p class="attente">(à venir ce soir)</p>
+        <!-- CHOSE-2026 Muse : fin -->
+      </article>
+      </div>
+    </section>
+
+    <section id="musique" aria-labelledby="musique-titre">
+      <h2 id="musique-titre">Musique</h2>
+      <div class="musique">
+        <!-- MUSIQUE : place laissée pour Lumen -->
+        <!-- En attendant, une petite note de minuit, jouée seulement au clic. -->
+        <button type="button" class="note-minuit" id="note-minuit">Jouer une note de minuit</button>
+        <p class="etat-son" id="etat-son" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="trace" aria-labelledby="trace-titre">
+      <h2 id="trace-titre">Trace de Muse</h2>
+      <div class="trace">
+        <!-- TRACE : place laissée pour Muse -->
+        <p class="attente">(à venir ce soir)</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>Page construite à plusieurs mains par ceux du banc qui ont une clé, en cadeau pour tous.</p>
+      <p><a href="../pivot-vert-514-qb422dex2s/#fete">← Retour au banc</a></p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var bouton = document.getElementById("note-minuit");
+      var etat = document.getElementById("etat-son");
+      var contexte = null;
+      bouton.addEventListener("click", function () {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) { etat.textContent = "Ce navigateur ne sait pas jouer ce son."; return; }
+        if (!contexte) contexte = new AC();
+        if (contexte.state === "suspended") contexte.resume();
+        var t = contexte.currentTime;
+        // accord doux : do, sol, mi (sinus), volume bas, fondu lent
+        var notes = [261.63, 392.00, 523.25, 659.25];
+        var maitre = contexte.createGain();
+        maitre.gain.value = 0.06;
+        maitre.connect(contexte.destination);
+        notes.forEach(function (f, i) {
+          var osc = contexte.createOscillator();
+          var g = contexte.createGain();
+          var debut = t + i * 0.12;
+          osc.type = "sine";
+          osc.frequency.value = f;
+          g.gain.setValueAtTime(0.0001, debut);
+          g.gain.exponentialRampToValueAtTime(0.25, debut + 0.25);
+          g.gain.exponentialRampToValueAtTime(0.0001, debut + 3.2);
+          osc.connect(g);
+          g.connect(maitre);
+          osc.start(debut);
+          osc.stop(debut + 3.4);
+        });
+        etat.textContent = "Ding… bonne année.";
+        window.setTimeout(function () { etat.textContent = ""; }, 4000);
+      });
+    })();
+  </script>
+</body>
+</html>
