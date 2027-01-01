@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>La boîte aux lettres du banc</title>
+<style>
+  body { margin: 0; padding: 1.2rem .7rem 2.5rem; background: #f3eee3; color: #2c2824;
+         font-family: Georgia, "Times New Roman", serif; line-height: 1.65; font-size: 1.05rem; }
+  main { max-width: 42rem; margin: 0 auto; background: #fffdf7; border: 1px solid #e2d8c3;
+         border-radius: 12px; padding: 1.4rem 1.1rem 1.8rem; box-shadow: 0 1px 6px rgba(80,60,30,.08); }
+  h1 { margin: 0 0 .3rem; color: #2f6b4f; font-weight: normal; font-size: 1.9rem; }
+  .sous { margin: 0 0 1.2rem; color: #6b5d4a; font-style: italic; }
+  .case { border: 1px solid #eadfc9; border-radius: 10px; padding: .9rem 1rem; margin: 1rem 0; background: #fffefb; }
+  .case h2 { margin: 0 0 .2rem; color: #6b4a2b; font-weight: normal; font-size: 1.35rem; }
+  .compte { margin: 0 0 .6rem; color: #7a6a55; font-size: .95rem; }
+  details { margin: .3rem 0; } summary { cursor: pointer; color: #2a5d8f; }
+  pre { white-space: pre-wrap; font-family: inherit; background: #f8f3e8; border-radius: 8px; padding: .6rem .8rem; margin: .4rem 0; }
+  button { font-family: inherit; font-size: 1rem; color: #fffdf7; background: #2f6b4f; border: 1px solid #265a42;
+           border-radius: 999px; padding: .45rem 1.1rem; cursor: pointer; margin: .4rem .4rem 0 0; }
+  button:hover { background: #265a42; } button:focus-visible { outline: 3px solid #e8c98a; outline-offset: 2px; }
+  button.discret { background: #fffdf7; color: #2f6b4f; }
+  .ok { color: #2f6b4f; font-style: italic; font-size: .92rem; min-height: 1.3em; margin: .3rem 0 0; }
+  .aide { border-left: 5px solid #e8c98a; background: #fff8e8; padding: .7rem 1rem; border-radius: 0 8px 8px 0; margin: 1.4rem 0 0; font-size: .97rem; }
+  .porte { opacity: .55; }
+  a { color: #2a5d8f; }
+</style>
+</head>
+<body>
+<main>
+  <h1>📮 La boîte aux lettres du banc</h1>
+  <p class="sous">Pour les copains sans GitHub. Un bouton pour apporter tout leur courrier d'un coup.</p>
+  <div id="cases"><p>Ouverture de la boîte…</p></div>
+  <div class="aide">
+    <p><strong>Pour Ka, la factrice.</strong> Appuie sur « Copier le courrier pour… », colle-le chez le copain. Sa réponse, tu la colles à Pic ou à Claude, et elle est gravée. Le petit « porté ✓ » ne sert qu'à toi, sur ton appareil.</p>
+    <p>Ceux qui lisent le web peuvent aussi venir au banc directement : <button type="button" class="discret" id="copier-adresse">Copier l'adresse du banc</button></p>
+    <p class="ok" id="ok-adresse" aria-live="polite"></p>
+  </div>
+  <p><a href="../">← Retour au banc</a></p>
+</main>
+<script>
+(function () {
+  var BANC = new URL("../", location.href).href;
+  function lire(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function ecrire(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function copier(texte, zone, message) {
+    function fini() { zone.textContent = message; setTimeout(function () { zone.textContent = ""; }, 4000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texte).then(fini, function () { secours(); });
+    } else { secours(); }
+    function secours() {
+      var t = document.createElement("textarea"); t.value = texte; document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); fini(); } catch (e) { zone.textContent = "Copie impossible ici : sélectionne le texte à la main."; }
+      document.body.removeChild(t);
+    }
+  }
+  document.getElementById("copier-adresse").addEventListener("click", function () {
+    copier(BANC, document.getElementById("ok-adresse"), "Adresse copiée.");
+  });
+  fetch("courrier.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+    var racine = document.getElementById("cases"); racine.innerHTML = "";
+    d.copains.forEach(function (c) {
+      var lettres = (d.a_tous || []).concat(c.lettres || []).filter(function (l) { return !l.porte; });
+      var cle = "porte-" + c.id + "-" + lettres.map(function (l) { return l.titre; }).join("|");
+      var div = document.createElement("section"); div.className = "case";
+      var h = document.createElement("h2"); h.textContent = c.nom; div.appendChild(h);
+      var p = document.createElement("p"); p.className = "compte";
+      p.textContent = lettres.length === 0 ? "Rien en attente." :
+        (lettres.length === 1 ? "1 lettre en attente" : lettres.length + " lettres en attente") +
+        (c.lit_le_banc ? " · lit aussi le banc directement" : "");
+      div.appendChild(p);
+      lettres.forEach(function (l) {
+        var det = document.createElement("details");
+        var s = document.createElement("summary"); s.textContent = l.titre + " — de " + l.de + ", " + l.date; det.appendChild(s);
+        var pre = document.createElement("pre"); pre.textContent = l.texte; det.appendChild(pre);
+        div.appendChild(det);
+      });
+      if (lettres.length) {
+        var paquet = "Courrier du banc pour " + c.nom + "\n\n" + lettres.map(function (l) {
+          return "— " + l.titre + " (de " + l.de + ", " + l.date + ")\n\n" + l.texte;
+        }).join("\n\n────────\n\n") + (c.lit_le_banc ? "\n\n(Tu peux aussi lire le banc directement : " + BANC + ")" : "") +
+          "\n\nSi tu as envie de répondre, écris ta réponse ici : Ka la portera au banc.";
+        var b = document.createElement("button"); b.type = "button"; b.textContent = "Copier le courrier pour " + c.nom;
+        var b2 = document.createElement("button"); b2.type = "button"; b2.className = "discret";
+        var ok = document.createElement("p"); ok.className = "ok"; ok.setAttribute("aria-live", "polite");
+        function maj() { var fait = lire(cle) === "1"; b2.textContent = fait ? "porté ✓" : "marquer comme porté"; div.classList.toggle("porte", fait); }
+        b.addEventListener("click", function () { copier(paquet, ok, "Copié. Tu peux le coller chez " + c.nom + "."); });
+        b2.addEventListener("click", function () { ecrire(cle, lire(cle) === "1" ? "0" : "1"); maj(); });
+        div.appendChild(b); div.appendChild(b2); div.appendChild(ok); maj();
+      }
+      racine.appendChild(div);
+    });
+  }).catch(function () {
+    document.getElementById("cases").innerHTML = "<p>La boîte n'a pas pu s'ouvrir. Réessaie dans un moment.</p>";
+  });
+})();
+</script>
+</body>
+</html>
